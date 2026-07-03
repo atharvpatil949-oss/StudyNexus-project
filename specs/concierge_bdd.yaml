@@ -1,0 +1,26 @@
+name: "Concierge Agent Specifications"
+description: "BDD specifications and data schemas for the secure concierge agent"
+schemas:
+  Task:
+    type: object
+    properties:
+      id: integer
+      title: string
+      description: string
+      status: string
+  Event:
+    type: object
+    properties:
+      id: integer
+      title: string
+      startTime: string
+      endTime: string
+scenarios:
+  - name: "Schedule a new meeting"
+    given: "The user has no overlapping events at 2 PM tomorrow"
+    when: "The user asks to schedule a meeting at 2 PM tomorrow"
+    then: "The agent uses the schedule_event tool to create the event and returns an A2UI payload confirming it"
+  - name: "Check tasks"
+    given: "The user has 3 pending tasks"
+    when: "The user asks for a dashboard of tasks"
+    then: "The agent uses query_tasks and returns an A2UI dashboard component"

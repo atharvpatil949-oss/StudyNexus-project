@@ -1,0 +1,27 @@
+{
+  "environments": {
+    "localhost": {
+      "blocked_tools": [
+        "format_drive"
+      ]
+    }
+  },
+  "roles": {
+    "viewer": {
+      "allowed_tools": [
+        "query_tasks",
+        "query_schedule",
+        "get_daily_dashboard"
+      ]
+    },
+    "admin": {
+      "allowed_tools": [
+        "query_tasks",
+        "query_schedule",
+        "add_task",
+        "schedule_event",
+        "get_daily_dashboard"
+      ]
+    }
+  }
+}
